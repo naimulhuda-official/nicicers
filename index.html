@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipes | NuCicer — Chickpea-Powered Cooking</title>
+<meta name="description" content="Discover high-protein, plant-based recipes made with NuCicer evolved chickpeas. From protein shakes to pasta, discover what chickpeas can really do.">
+<meta name="keywords" content="chickpea recipes, high protein recipes, plant-based recipes, chickpea flour recipes, chickpea protein shake, NuCicer recipes">
+<meta property="og:title" content="NuCicer Recipes — Chickpea-Powered Cooking">
+<meta property="og:description" content="High-protein, plant-based recipes powered by NuCicer's evolved chickpeas. Discover the full potential of the world's best bean.">
+<link rel="canonical" href="https://nucicer.com/recipes.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8571A;
+    --orange-dark: #C44510;
+    --orange-light: #FDF0E8;
+    --cream: #FAF6F0;
+    --sand: #F0E8D8;
+    --brown: #3D2B1F;
+    --brown-mid: #7A5C45;
+    --green: #2D5016;
+    --green-light: #E8F0DF;
+    --white: #FFFFFF;
+    --text: #1A1208;
+    --text-muted: #6B5040;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,246,240,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(232,87,26,0.15);
+    padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 68px;
+  }
+  nav .logo img { height: 36px; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { text-decoration: none; color: var(--brown); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  nav ul a:hover { color: var(--orange); }
+  nav ul a.active { color: var(--orange); }
+  nav .cta-btn {
+    background: var(--orange); color: white; border: none; padding: 10px 22px;
+    border-radius: 50px; font-size: 14px; font-weight: 500; cursor: pointer;
+    text-decoration: none; transition: background 0.2s;
+  }
+  nav .cta-btn:hover { background: var(--orange-dark); }
+
+  /* HERO */
+  .hero {
+    margin-top: 68px;
+    background: var(--sand);
+    padding: 80px 5% 0;
+    position: relative; overflow: hidden;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; }
+  .hero-top { max-width: 700px; margin-bottom: 60px; }
+  .hero-label {
+    display: inline-block; background: var(--orange-light); color: var(--orange-dark);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 72px); font-weight: 900; line-height: 1.05; margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--orange); font-style: italic; }
+  .hero p { font-size: 18px; color: var(--text-muted); line-height: 1.7; max-width: 560px; margin-bottom: 36px; }
+
+  /* FILTER TABS */
+  .filter-bar {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 0; padding-bottom: 32px;
+  }
+  .filter-tab {
+    background: white; color: var(--brown-mid);
+    border: 1px solid rgba(61,43,31,0.12); padding: 8px 20px; border-radius: 50px;
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--orange); color: white; border-color: var(--orange);
+  }
+
+  /* FEATURED RECIPE */
+  .featured-recipe {
+    max-width: 1200px; margin: 0 auto; padding: 60px 5% 0;
+  }
+  .feat-card {
+    background: var(--brown); border-radius: 24px; overflow: hidden;
+    display: grid; grid-template-columns: 1.2fr 1fr;
+  }
+  .feat-img { position: relative; overflow: hidden; }
+  .feat-img img { width: 100%; height: 480px; object-fit: cover; transition: transform 0.5s; }
+  .feat-card:hover .feat-img img { transform: scale(1.04); }
+  .feat-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: var(--orange); color: white;
+    padding: 6px 14px; border-radius: 50px; font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .feat-body { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+  .feat-body .tag {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-bottom: 12px; font-weight: 500;
+  }
+  .feat-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: white; margin-bottom: 16px; line-height: 1.2;
+  }
+  .feat-body p { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 28px; }
+  .feat-meta { display: flex; gap: 24px; margin-bottom: 28px; }
+  .feat-meta-item .val { font-size: 22px; font-weight: 700; color: var(--orange); font-family: 'Playfair Display',serif; }
+  .feat-meta-item .lbl { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+  .btn-recipe {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange); color: white; padding: 14px 28px; border-radius: 50px;
+    font-size: 14px; font-weight: 600; text-decoration: none; width: fit-content;
+    transition: background 0.2s;
+  }
+  .btn-recipe:hover { background: var(--orange-dark); }
+
+  /* RECIPE GRID */
+  .recipes-section { max-width: 1200px; margin: 0 auto; padding: 60px 5% 80px; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 32px; }
+  .section-header h3 {
+    font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700;
+  }
+  .see-all { color: var(--orange); font-weight: 600; font-size: 14px; text-decoration: none; }
+  .see-all:hover { text-decoration: underline; }
+
+  .recipes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .recipe-card {
+    background: white; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(61,43,31,0.07); transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .recipe-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(61,43,31,0.1); }
+  .recipe-img-wrap { position: relative; overflow: hidden; }
+  .recipe-img-wrap img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.4s; }
+  .recipe-card:hover .recipe-img-wrap img { transform: scale(1.06); }
+  .recipe-difficulty {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(26,18,8,0.75); color: white;
+    backdrop-filter: blur(4px);
+    padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 500;
+  }
+  .recipe-save {
+    position: absolute; top: 12px; right: 12px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer; border: none; transition: transform 0.2s;
+  }
+  .recipe-save:hover { transform: scale(1.15); }
+  .recipe-body { padding: 20px; }
+  .recipe-cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-weight: 600; margin-bottom: 8px; }
+  .recipe-body h4 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; margin-bottom: 8px; line-height: 1.25; }
+  .recipe-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+  .recipe-meta { display: flex; gap: 16px; }
+  .recipe-meta span { font-size: 12px; color: var(--brown-mid); display: flex; align-items: center; gap: 4px; }
+  .recipe-meta span::before { font-size: 12px; }
+
+  /* NUTRITION CALLOUT */
+  .nutrition-strip {
+    background: var(--orange); border-radius: 20px;
+    max-width: 1200px; margin: 0 auto 80px; padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 40px 60px;
+  }
+  .nutrition-strip h3 {
+    font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: white; max-width: 400px;
+  }
+  .nutrition-strip h3 em { font-style: italic; }
+  .nutrition-numbers { display: flex; gap: 40px; }
+  .nutrition-stat .num {
+    font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 900; color: white; display: block; line-height: 1;
+  }
+  .nutrition-stat .unit { font-size: 18px; }
+  .nutrition-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .nutrition-divider { width: 1px; background: rgba(255,255,255,0.25); }
+
+  /* TECHNIQUE SECTION */
+  .tips-section { max-width: 1200px; margin: 0 auto; padding: 0 5% 80px; }
+  .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .tip-card {
+    background: white; border-radius: 16px; padding: 28px;
+    border: 1px solid rgba(61,43,31,0.07);
+  }
+  .tip-num {
+    font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900;
+    color: var(--orange); line-height: 1; margin-bottom: 12px; opacity: 0.3;
+  }
+  .tip-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .tip-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+  /* INSTAGRAM GRID */
+  .insta-section { background: var(--sand); padding: 60px 5%; text-align: center; }
+  .insta-inner { max-width: 1200px; margin: 0 auto; }
+  .insta-section h3 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .insta-section p { color: var(--text-muted); margin-bottom: 32px; }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .insta-tile { aspect-ratio: 1; border-radius: 10px; overflow: hidden; }
+  .insta-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .insta-tile:hover img { transform: scale(1.08); }
+
+  /* CTA */
+  .cta-recipe {
+    max-width: 1200px; margin: 60px auto 80px;
+    background: var(--brown); border-radius: 24px; padding: 72px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-recipe::before {
+    content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,87,26,0.15) 0%, transparent 60%); border-radius: 50%;
+  }
+  .cta-recipe h2 {
+    font-family: 'Playfair Display', serif; font-size: clamp(28px,4vw,46px);
+    font-weight: 900; color: white; margin-bottom: 16px; position: relative;
+  }
+  .cta-recipe h2 em { color: var(--orange); font-style: italic; }
+  .cta-recipe p { font-size: 17px; color: rgba(255,255,255,0.65); max-width: 520px; margin: 0 auto 36px; line-height: 1.7; position: relative; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; position: relative; }
+  .btn-orange { background: var(--orange); color: white; border: none; padding: 14px 32px; border-radius: 50px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+  .btn-orange:hover { background: var(--orange-dark); }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.35); padding: 14px 32px; border-radius: 50px; font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color 0.2s; }
+  .btn-outline:hover { border-color: white; color: white; }
+
+  footer {
+    background: var(--brown); color: white; padding: 48px 5%; text-align: center;
+  }
+  footer img { height: 32px; margin-bottom: 16px; filter: brightness(10); }
+  footer p { font-size: 14px; color: rgba(255,255,255,0.5); }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin: 0 12px; }
+  footer a:hover { color: var(--orange); }
+
+  .section-label {
+    display: inline-block; background: var(--orange-light); color: var(--orange-dark);
+    padding: 5px 14px; border-radius: 50px;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(30px,4vw,48px);
+    font-weight: 900; line-height: 1.1; margin-bottom: 14px;
+  }
+  h2.section-title em { color: var(--orange); font-style: italic; }
+  .section-sub { font-size: 16px; color: var(--text-muted); max-width: 560px; line-height: 1.7; }
+
+  @media (max-width: 900px) {
+    .feat-card { grid-template-columns: 1fr; }
+    .feat-img img { height: 300px; }
+    .recipes-grid { grid-template-columns: 1fr; }
+    .nutrition-strip { flex-direction: column; padding: 36px 32px; }
+    .nutrition-numbers { flex-wrap: wrap; gap: 24px; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    .cta-recipe { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://nucicer.com/" class="logo">
+    <img src="https://nucicer.com/static/images/logo-orange.png" alt="NuCicer">
+  </a>
+  <ul>
+    <li><a href="https://nucicer.com/about.html">Our Roots</a></li>
+    <li><a href="nucicer-products.html">Products</a></li>
+    <li><a href="nucicer-recipes.html" class="active">Recipes</a></li>
+    <li><a href="https://nucicer.com/contact.html">Contact</a></li>
+  </ul>
+  <a href="https://nucicer.com/contact.html" class="cta-btn">Get Samples</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <span class="hero-label">NuCicer Kitchen</span>
+      <h1>Cooking with the <em>world's best bean</em></h1>
+      <p>Recipes built around NuCicer's evolved chickpeas — more protein, better flavor, and unlimited culinary potential.</p>
+      <div class="filter-bar">
+        <button class="filter-tab active">All Recipes</button>
+        <button class="filter-tab">High-Protein</button>
+        <button class="filter-tab">Quick &amp; Easy</button>
+        <button class="filter-tab">Baked Goods</button>
+        <button class="filter-tab">Beverages</button>
+        <button class="filter-tab">Mains</button>
+        <button class="filter-tab">Snacks</button>
+        <button class="filter-tab">Vegan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED RECIPE -->
+<div class="featured-recipe">
+  <div class="feat-card">
+    <div class="feat-img">
+      <img src="https://nucicer.com/static/images/chickpea-1.webp" alt="NuCicer Chickpea Protein Bowl">
+      <span class="feat-badge">⭐ Editor's Pick</span>
+    </div>
+    <div class="feat-body">
+      <div class="tag">Featured Recipe</div>
+      <h2>Golden Chickpea Protein Power Bowl</h2>
+      <p>A vibrant, deeply satisfying bowl built on NuCicer's high-protein beans — roasted with turmeric and smoked paprika, layered over creamy tahini-dressed greens and topped with a 7-minute egg. 40g of plant protein in one bowl.</p>
+      <div class="feat-meta">
+        <div class="feat-meta-item"><div class="val">40<span class="unit">g</span></div><div class="lbl">Protein</div></div>
+        <div class="feat-meta-item"><div class="val">25</div><div class="lbl">Min</div></div>
+        <div class="feat-meta-item"><div class="val">490</div><div class="lbl">Calories</div></div>
+        <div class="feat-meta-item"><div class="val">2</div><div class="lbl">Servings</div></div>
+      </div>
+      <a href="#recipe-detail" class="btn-recipe">View Full Recipe →</a>
+    </div>
+  </div>
+</div>
+
+<!-- RECIPES GRID - HIGH PROTEIN -->
+<div class="recipes-section">
+  <div class="section-header">
+    <h3>High-Protein Recipes</h3>
+    <a href="#" class="see-all">See all →</a>
+  </div>
+  <div class="recipes-grid">
+
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-2.webp" alt="Chickpea Protein Shake">
+        <span class="recipe-difficulty">Easy</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Beverage</div>
+        <h4>Vanilla Chickpea Protein Shake</h4>
+        <p>Blend NuCicer protein powder with frozen banana, oat milk and vanilla bean for a smooth 35g protein shake with zero grittiness.</p>
+        <div class="recipe-meta">
+          <span>⏱ 5 min</span>
+          <span>🔥 320 cal</span>
+          <span>💪 35g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-3.webp" alt="Chickpea Pasta">
+        <span class="recipe-difficulty">Medium</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Pasta</div>
+        <h4>High-Protein Chickpea Cacio e Pepe</h4>
+        <p>Luxurious Roman pasta made with NuCicer chickpea flour noodles. Same silky texture, double the protein — 28g per generous serving.</p>
+        <div class="recipe-meta">
+          <span>⏱ 20 min</span>
+          <span>🔥 510 cal</span>
+          <span>💪 28g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-4.webp" alt="Crispy Chickpeas">
+        <span class="recipe-difficulty">Easy</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Snack</div>
+        <h4>Crispy Smoked Paprika Chickpeas</h4>
+        <p>Air-fried NuCicer beans tossed in smoked paprika, garlic oil, and a pinch of sea salt. The snack that replaced your chip bowl.</p>
+        <div class="recipe-meta">
+          <span>⏱ 15 min</span>
+          <span>🔥 180 cal</span>
+          <span>💪 14g protein</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUTRITION CALLOUT -->
+<div class="nutrition-strip" style="max-width:1200px;margin:0 auto 80px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:40px 60px;background:#E8571A;border-radius:20px;">
+  <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:white;max-width:360px;">The <em style="font-style:italic;">nutritional edge</em> in every NuCicer recipe</h3>
+  <div class="nutrition-numbers" style="display:flex;gap:40px;">
+    <div class="nutrition-stat">
+      <span class="num" style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:white;display:block;line-height:1;">75%</span>
+      <div class="lbl" style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px;">more protein</div>
+    </div>
+    <div style="width:1px;background:rgba(255,255,255,0.25);"></div>
+    <div class="nutrition-stat">
+      <span class="num" style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:white;display:block;line-height:1;">4×</span>
+      <div class="lbl" style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px;">more fiber</div>
+    </div>
+    <div style="width:1px;background:rgba(255,255,255,0.25);"></div>
+    <div class="nutrition-stat">
+      <span class="num" style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:white;display:block;line-height:1;">0</span>
+      <div class="lbl" style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px;">gluten</div>
+    </div>
+    <div style="width:1px;background:rgba(255,255,255,0.25);"></div>
+    <div class="nutrition-stat">
+      <span class="num" style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:white;display:block;line-height:1;">Non</span>
+      <div class="lbl" style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px;">-GMO</div>
+    </div>
+  </div>
+</div>
+
+<!-- RECIPE GRID 2 - BAKED GOODS -->
+<div class="recipes-section" style="padding-top:0;">
+  <div class="section-header">
+    <h3>Baking with Chickpea Flour</h3>
+    <a href="#" class="see-all">See all →</a>
+  </div>
+  <div class="recipes-grid">
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-5.webp" alt="Chickpea Flatbread">
+        <span class="recipe-difficulty">Easy</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Bread</div>
+        <h4>Socca — Provençal Chickpea Flatbread</h4>
+        <p>A crispy-edged, creamy-centered French street food classic made with just NuCicer flour, water, olive oil, and rosemary.</p>
+        <div class="recipe-meta">
+          <span>⏱ 30 min</span>
+          <span>🔥 240 cal</span>
+          <span>💪 18g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-6.webp" alt="Chickpea Brownies">
+        <span class="recipe-difficulty">Easy</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Dessert</div>
+        <h4>Fudgy Chocolate Protein Brownies</h4>
+        <p>You won't believe these are made with chickpea flour. Dense, fudgy, rich — and secretly packing 12g of protein per square.</p>
+        <div class="recipe-meta">
+          <span>⏱ 35 min</span>
+          <span>🔥 195 cal</span>
+          <span>💪 12g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-7.webp" alt="Chickpea Pizza">
+        <span class="recipe-difficulty">Medium</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Main</div>
+        <h4>Chickpea Flour Pizza Bianca</h4>
+        <p>A thin, crackling chickpea flour crust topped with ricotta, lemon zest, and arugula. Gluten-free, grain-free, and deeply satisfying.</p>
+        <div class="recipe-meta">
+          <span>⏱ 45 min</span>
+          <span>🔥 420 cal</span>
+          <span>💪 22g protein</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RECIPE GRID 3 - GLOBAL DISHES -->
+<div class="recipes-section" style="padding-top:0;">
+  <div class="section-header">
+    <h3>Global Chickpea Dishes</h3>
+    <a href="#" class="see-all">See all →</a>
+  </div>
+  <div class="recipes-grid">
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-8.webp" alt="Chana Masala">
+        <span class="recipe-difficulty">Medium</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">South Asian</div>
+        <h4>NuCicer Chana Masala</h4>
+        <p>Classic North Indian chana masala — tangy tomato-spice gravy coating NuCicer beans that hold their texture perfectly through slow simmering.</p>
+        <div class="recipe-meta">
+          <span>⏱ 40 min</span>
+          <span>🔥 380 cal</span>
+          <span>💪 24g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-1.webp" alt="Hummus">
+        <span class="recipe-difficulty">Easy</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Middle Eastern</div>
+        <h4>Ultra-Smooth High-Protein Hummus</h4>
+        <p>NuCicer beans blend into the silkiest hummus imaginable — naturally creamier and higher in protein than any hummus you've tasted.</p>
+        <div class="recipe-meta">
+          <span>⏱ 10 min</span>
+          <span>🔥 160 cal</span>
+          <span>💪 10g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-img-wrap">
+        <img src="https://nucicer.com/static/images/chickpea-2.webp" alt="Shakshuka">
+        <span class="recipe-difficulty">Easy</span>
+        <button class="recipe-save">♡</button>
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-cat">Mediterranean</div>
+        <h4>Chickpea &amp; Egg Shakshuka</h4>
+        <p>A bold North African spiced tomato sauce loaded with NuCicer beans and poached eggs — weeknight dinner that feels like a feast.</p>
+        <div class="recipe-meta">
+          <span>⏱ 25 min</span>
+          <span>🔥 360 cal</span>
+          <span>💪 26g protein</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS SECTION -->
+<div class="tips-section">
+  <span class="section-label">Cooking Tips</span>
+  <h2 class="section-title">Getting the most from <em>NuCicer</em></h2>
+  <p class="section-sub">Because our chickpeas are denser in protein, a few small technique tweaks make a big difference.</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <h4>Soak Longer for Whole Beans</h4>
+      <p>NuCicer beans benefit from a full 12-hour soak before cooking. Their higher protein density means they absorb water more slowly — the extra time unlocks their full creaminess.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <h4>Flour Ratio Adjustment</h4>
+      <p>When substituting NuCicer flour in traditional recipes, use 10–15% less liquid than the recipe calls for. The higher protein content absorbs moisture more efficiently.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <h4>Roast at Higher Heat</h4>
+      <p>For crispy roasted chickpeas, go hotter: 220°C / 425°F for 25 minutes. The elevated protein structure browns beautifully and achieves a satisfying crunch impossible with conventional beans.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <h4>Protein Powder Blending</h4>
+      <p>NuCicer protein powder disperses best when added to room-temperature liquids first, then blended with cold or hot liquids. This prevents clumping and ensures a silky smooth result.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <h4>Flavor Pairing</h4>
+      <p>NuCicer beans have a naturally richer, nuttier taste than conventional chickpeas. They pair exceptionally well with warm spices (cumin, coriander, turmeric), bright acids (lemon, tamarind), and aged cheeses.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">06</div>
+      <h4>Aquafaba Bonus</h4>
+      <p>The liquid from canned NuCicer beans is richer in protein and whips into superior aquafaba — ideal for vegan meringues, mousses, and cocktail foams with noticeably better structure.</p>
+    </div>
+  </div>
+</div>
+
+<!-- INSTAGRAM / UGC -->
+<div class="insta-section">
+  <div class="insta-inner">
+    <h3>Made with NuCicer</h3>
+    <p>Tag <strong>@nucicer</strong> on Instagram to be featured here</p>
+    <div class="insta-grid">
+      <div class="insta-tile"><img src="https://nucicer.com/static/images/chickpea-1.webp" alt=""></div>
+      <div class="insta-tile"><img src="https://nucicer.com/static/images/chickpea-2.webp" alt=""></div>
+      <div class="insta-tile"><img src="https://nucicer.com/static/images/chickpea-3.webp" alt=""></div>
+      <div class="insta-tile"><img src="https://nucicer.com/static/images/chickpea-4.webp" alt=""></div>
+      <div class="insta-tile"><img src="https://nucicer.com/static/images/chickpea-5.webp" alt=""></div>
+      <div class="insta-tile"><img src="https://nucicer.com/static/images/chickpea-6.webp" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-recipe" style="max-width:1200px;margin:60px auto 80px;background:#3D2B1F;border-radius:24px;padding:72px;text-align:center;position:relative;overflow:hidden;">
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,46px);font-weight:900;color:white;margin-bottom:16px;position:relative;">Want <em style="color:#E8571A;font-style:italic;">ingredients</em> to cook with?</h2>
+  <p style="font-size:17px;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 36px;line-height:1.7;position:relative;">NuCicer chickpeas, flours, and protein powders are available for food companies and research partners. Get samples and start experimenting.</p>
+  <div class="cta-btns" style="display:flex;gap:14px;justify-content:center;position:relative;">
+    <a href="https://nucicer.com/contact.html" class="btn-orange" style="background:#E8571A;color:white;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;">Request Samples</a>
+    <a href="nucicer-products.html" class="btn-outline" style="background:transparent;color:rgba(255,255,255,0.8);border:1.5px solid rgba(255,255,255,0.35);padding:14px 32px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;">Explore Products →</a>
+  </div>
+</div>
+
+<footer>
+  <img src="https://nucicer.com/static/images/logo-white.png" alt="NuCicer">
+  <p style="margin-bottom:16px;">Unlocking the potential of the best bean on earth.</p>
+  <div>
+    <a href="https://nucicer.com/about.html">Our Roots</a>
+    <a href="nucicer-products.html">Products</a>
+    <a href="https://nucicer.com/contact.html">Contact</a>
+    <a href="https://nucicer.com/privacy-policy.html">Privacy</a>
+  </div>
+  <p style="margin-top:24px;font-size:12px;">© 2025 NuCicer. All rights reserved.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.recipe-save').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#E8571A' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
